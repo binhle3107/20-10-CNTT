@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dành Tặng Các Bạn Nữ Nhân Ngày 20/10</title>
+
+<style>
+  * { box-sizing: border-box; margin:0; padding:0; }
+  body {
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url('https://tse2.mm.bing.net/th/id/OIP.4aT3q_CHdphAV6shtQ9kIQHaEo?pid=Api&P=0&h=180');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+  }
+
+  /* Loading */
+  #loading-screen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 28px;
+    z-index: 1000;
+  }
+  .progress-bar {
+    width: 60%;
+    height: 20px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 20px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0;
+    background: white;
+    border-radius: 10px;
+    transition: width 0.05s linear;
+  }
+
+  /* Main content */
+  #main-content {
+    text-align: center;
+    opacity: 0;
+    transition: opacity 1s ease;
+    z-index: 2;
+  }
+  h1 {
+    color: red;
+    font-size: 70px;
+    margin-bottom: 40px;
+    text-shadow: 3px 3px 8px rgba(255,0,0,0.4);
+  }
+
+  .heart {
+    width: 40px;
+    height: 36px;
+    background-color: #ff69b4;
+    position: relative;
+    transform: rotate(-45deg);
+    animation: beat 1s infinite;
+    margin: 0 auto 30px auto;
+  }
+  .heart::before, .heart::after {
+    content:"";
+    width: 40px;
+    height: 36px;
+    background-color: #ff69b4;
+    border-radius: 50%;
+    position: absolute;
+  }
+  .heart::before { top: -20px; left: 0; }
+  .heart::after { left: 20px; top: 0; }
+
+  @keyframes beat {
+    0%,100% { transform: scale(1) rotate(-45deg); }
+    50% { transform: scale(1.2) rotate(-45deg); }
+  }
+
+  button {
+    padding:14px 30px;
+    font-size:20px;
+    border:2px solid #ff1493;
+    border-radius:12px;
+    background-color:white;
+    color:#ff1493;
+    cursor:pointer;
+    transition:all 0.3s;
+    display:block;
+    margin:0 auto;
+  }
+  button:hover {
+    background-color:#ff1493;
+    color:white;
+    box-shadow:0 0 15px #ff69b4;
+  }
+
+  #passwordBox {
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    margin-top:30px;
+    animation:fadeIn 0.8s ease;
+  }
+  @keyframes fadeIn {
+    from {opacity:0; transform:translateY(10px);}
+    to {opacity:1; transform:translateY(0);}
+  }
+
+  input[type="password"] {
+    padding:10px 15px;
+    font-size:18px;
+    border:2px solid #ff69b4;
+    border-radius:10px;
+    outline:none;
+    text-align:center;
+    margin-bottom:15px;
+  }
+  input[type="password"]:focus {
+    box-shadow:0 0 10px #ff69b4;
+  }
+
+  /* Balloon */
+  .balloon {
+    position:absolute;
+    bottom:-150px;
+    border-radius:50%;
+    opacity:0.9;
+    animation: floatUp linear infinite;
+  }
+  .string {
+    position:absolute;
+    width:2px;
+    height:80px;
+    background:rgba(120,120,120,0.7);
+    left:50%;
+    top:100%;
+    transform:translateX(-50%);
+  }
+  @keyframes floatUp {
+    0% {transform:translateY(0); opacity:1;}
+    100% {transform:translateY(-110vh); opacity:0;}
+  }
+
+  /* Floating hearts */
+  .floating-heart {
+    position:absolute;
+    bottom:120px;
+    left:50%;
+    width:20px;
+    height:18px;
+    background-color:pink;
+    transform:rotate(-45deg);
+    opacity:0.8;
+    animation:flyUp 3s ease-in infinite;
+  }
+  .floating-heart::before, .floating-heart::after {
+    content:''; 
+    position:absolute;
+    width:20px;
+    height:18px;
+    background-color:pink;
+    border-radius:50%;
+  }
+  .floating-heart::before {top:-10px; left:0;}
+  .floating-heart::after {left:10px; top:0;}
+  @keyframes flyUp {
+    0% {transform:translate(-50%,0) scale(1) rotate(-45deg); opacity:1;}
+    80% {opacity:0.8;}
+    100% {transform:translate(-50%,-150px) scale(1.5) rotate(-45deg); opacity:0;}
+  }
+
+  /* Gift box */
+  .gift-box {
+    width:80px;
+    height:80px;
+    position:absolute;
+    cursor:pointer;
+    transition:transform 0.3s;
+    z-index:3;
+  }
+  .gift-box:hover { transform:scale(1.2); }
+
+  /* Heart-shaped balloon */
+  .heart-balloon {
+    position:absolute;
+    width:40px;
+    height:36px;
+    background-color:#ffc0cb;
+    transform: rotate(-45deg);
+    opacity:0.8;
+    animation:balloonUp linear infinite;
+    z-index:2;
+  }
+  .heart-balloon::before, .heart-balloon::after {
+    content:''; 
+    width:40px;
+    height:36px;
+    background-color:#ffc0cb;
+    border-radius:50%;
+    position:absolute;
+  }
+  .heart-balloon::before { top:-18px; left:0;}
+  .heart-balloon::after { left:18px; top:0;}
+  @keyframes balloonUp {
+    0% { transform: translateY(0) rotate(-45deg); opacity:1; }
+    100% { transform: translateY(-120vh) rotate(-45deg); opacity:0; }
+  }
+</style>
+</head>
+<body>
+  <audio autoplay loop>
+  <source src="C:/Music/audio.mp4" type="video/mp4">
+  Trình duyệt của bạn không hỗ trợ thẻ audio.
+</audio>
+
+<!-- Loading -->
+<div id="loading-screen">
+  <div>Chờ xíuuu... <span id="percent">0%</span></div>
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+</div>
+
+<!-- Main -->
+<div id="main-content">
+  <h1>Dành Tặng Các Bạn Nữ Nhaaa !!!</h1>
+  <div class="heart"></div>
+  <button id="clickBtn">Nhấn vào để nhận quà !!!</button>
+  <div id="passwordBox">
+    <p style="color:#ff69b4; font-size:20px;">Password</p>
+    <input type="password" id="passwordInput" placeholder="Nhập mật khẩu">
+    <button id="submitBtn">Tiếp nè <3 </button>
+  </div>
+</div>
+
+<script>
+  // Loading animation
+  const percentText = document.getElementById("percent");
+  const progressFill = document.getElementById("progress-fill");
+  const loadingScreen = document.getElementById("loading-screen");
+  const mainContent = document.getElementById("main-content");
+
+  let progress=0;
+  const duration=5000;
+  const step=100/(duration/50);
+  const interval=setInterval(()=>{
+    progress+=step;
+    if(progress>=100) progress=100;
+    percentText.textContent=Math.floor(progress)+"%";
+    progressFill.style.width=progress+"%";
+    if(progress>=100){
+      clearInterval(interval);
+      setTimeout(()=>{ loadingScreen.style.display="none"; mainContent.style.opacity="1"; },400);
+    }
+  },50);
+
+  // Click to show password
+  document.getElementById("clickBtn").addEventListener("click",()=>{
+    document.getElementById("clickBtn").style.display="none";
+    document.getElementById("passwordBox").style.display="flex";
+  });
+
+  // Floating hearts
+  function createFloatingHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("floating-heart");
+    const xOffset=(Math.random()-0.5)*100;
+    heart.style.left=`calc(50% + ${xOffset}px)`;
+    heart.style.backgroundColor=['#ffb6c1','#ff69b4','#ff1493','#ff99cc'][Math.floor(Math.random()*4)];
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),3000);
+  }
+  setInterval(createFloatingHeart,500);
+
+  // Balloons
+  const colors=['#ff69b4','#ff1493','#ff0000','#ffa500','#ff7f50','#db7093','#ffb6c1'];
+  function createBalloons(num=25){
+    for(let i=0;i<num;i++){
+      const balloon=document.createElement('div');
+      balloon.classList.add('balloon');
+      const size=Math.random()*40+40;
+      balloon.style.width=size+'px';
+      balloon.style.height=size*1.2+'px';
+      balloon.style.left=Math.random()*100+'%';
+      balloon.style.backgroundColor=colors[Math.floor(Math.random()*colors.length)];
+      balloon.style.animationDuration=`${6+Math.random()*6}s`;
+      balloon.style.animationDelay=`${Math.random()*5}s`;
+      const string=document.createElement('div');
+      string.classList.add('string');
+      balloon.appendChild(string);
+      document.body.appendChild(balloon);
+    }
+  }
+  createBalloons();
+
+  // Heart-shaped balloons
+  function createHeartBalloons(num=15){
+    for(let i=0;i<num;i++){
+      const hb=document.createElement("div");
+      hb.classList.add("heart-balloon");
+      hb.style.left=Math.random()*(window.innerWidth-40)+"px";
+      hb.style.bottom="-100px";
+      hb.style.animationDuration=(8+Math.random()*5)+"s";
+      hb.style.animationDelay=(Math.random()*5)+"s";
+      document.body.appendChild(hb);
+    }
+  }
+  createHeartBalloons();
+
+  // Password logic
+  document.getElementById("submitBtn").addEventListener("click",()=>{
+    const val = document.getElementById("passwordInput").value.trim();
+    if(val === "tangcacban"){
+      mainContent.style.display = "none";
+
+      // Background
+      const bg = document.createElement("img");
+      bg.src = "https://khoinguonsangtao.vn/wp-content/uploads/2021/06/hinh-nen-may-tinh-de-thuong-nhat.jpg";
+      bg.style.position = "absolute";
+      bg.style.top = "0";
+      bg.style.left = "0";
+      bg.style.width = "100vw";
+      bg.style.height = "100vh";
+      bg.style.objectFit = "cover";
+      bg.style.zIndex = "0";
+      document.body.appendChild(bg);
+
+      createBalloons();
+      createHeartBalloons();
+
+      // Gift boxes
+      const giftContents = [
+  "https://elead.com.vn/wp-content/uploads/2020/04/anh-hoa-hong-sinh-nhat-2-1.jpg",
+  "https://i.pinimg.com/originals/bb/34/d5/bb34d53cc50d5846d57f4ae13ff07f75.jpg",
+  "https://tse3.mm.bing.net/th/id/OIP.FOyo2-CztStEQYrDqf4hagHaNK?pid=Api&P=0&h=180",
+  "https://tse4.mm.bing.net/th/id/OIP.8ch1YlMZKhXkAvcypZJ9mAHaEK?pid=Api&P=0&h=180",
+  "https://cf.shopee.vn/file/64dbbde8bbf2865913911c48d8a16515",
+  "https://tse4.mm.bing.net/th/id/OIP.UGieMwKmcsz3GtOJmsXmpQHaHa?pid=Api&P=0&h=180",
+  "https://tse4.mm.bing.net/th/id/OIP.pTQZV9VDNPUwOp6XtrPrJwHaEK?pid=Api&P=0&h=180",
+  "https://scr.vn/wp-content/uploads/2020/07/AVT-M%C3%88O-NAM-1024x1024.jpg",
+  "https://tse4.mm.bing.net/th/id/OIP.tk1MWMtw7_CwvlhM8aqbGgHaNK?pid=Api&P=0&h=180",
+  "https://tse2.mm.bing.net/th/id/OIP.cf3IhY3bzBTFuZIzDc_nKgHaHa?pid=Api&P=0&h=180",
+  "https://imgcdn.thitruongsi.com/tts/rs:fill:600:0:1:1/g:sm/plain/file:/product/2023/01/06/4e5ce260-8d9f-11ed-853d-eff3905237ec.jpg",
+  "https://tse4.mm.bing.net/th/id/OIP.8ddt-EN1aUfbm2Uz4dfPVAHaG3?pid=Api&P=0&h=180",
+  "https://img.hoidap247.com/picture/answer/20210406/large_1617724024618.jpg",
+  "https://tse4.mm.bing.net/th/id/OIP.qiSYJ3uIh3l9ohmhiAtiNAHaHa?pid=Api&P=0&h=180",
+  "https://tse4.mm.bing.net/th/id/OIP.fhngD6wEa3R4xcgCiM32cgHaHO?pid=Api&P=0&h=180"
+];
+
+      const numCols = 5, numRows = 3;
+      const centerX = window.innerWidth/2;
+      const centerY = window.innerHeight/2;
+      const safeRadius = 120;
+      let giftsOpened = 0;
+
+      for(let i=0;i<numCols;i++){
+        for(let j=0;j<numRows;j++){
+          const index=i*numRows+j;
+          if(index>=giftContents.length) break;
+          const gift=document.createElement("img");
+          gift.src="https://png.pngtree.com/png-clipart/20220125/original/pngtree-gift-box-gift-box-png-image_7213113.png";
+          gift.classList.add("gift-box");
+          gift.dataset.opened="false";
+
+          const cellWidth=window.innerWidth/numCols;
+          const cellHeight=window.innerHeight/numRows;
+          let x,y;
+          do {
+            x=i*cellWidth + Math.random()*(cellWidth-80);
+            y=j*cellHeight + Math.random()*(cellHeight-80);
+          } while(Math.hypot(x+40-centerX, y+40-centerY)<safeRadius);
+
+          gift.style.left=x+'px';
+          gift.style.top=y+'px';
+
+          gift.addEventListener("click",()=>{
+            if(gift.dataset.opened==="true") return;
+
+            const overlay=document.createElement("div");
+            overlay.style.position="fixed";
+            overlay.style.top="0";
+            overlay.style.left="0";
+            overlay.style.width="100vw";
+            overlay.style.height="100vh";
+            overlay.style.backgroundColor="rgba(0,0,0,0.8)";
+            overlay.style.display="flex";
+            overlay.style.justifyContent="center";
+            overlay.style.alignItems="center";
+            overlay.style.zIndex="1000";
+
+            const content=document.createElement("img");
+            content.src=giftContents[index];
+            content.style.width="50%";
+            overlay.appendChild(content);
+
+            overlay.addEventListener("click",()=>{
+              overlay.remove();
+              gift.src=giftContents[index];
+              gift.dataset.opened="true";
+              giftsOpened++;
+
+              if(giftsOpened===giftContents.length){
+                const pinkBg=document.createElement("div");
+                pinkBg.style.position="absolute";
+                pinkBg.style.top="0";
+                pinkBg.style.left="0";
+                pinkBg.style.width="100vw";
+                pinkBg.style.height="100vh";
+                pinkBg.style.backgroundColor="#ffb6c1";
+                pinkBg.style.display="flex";
+                pinkBg.style.justifyContent="center";
+                pinkBg.style.alignItems="center";
+                pinkBg.style.flexDirection="column";
+                pinkBg.style.zIndex="2000";
+
+                const text=document.createElement("h1");
+                text.textContent="Nhận Thư !!!";
+                text.style.color="white";
+                text.style.fontSize="50px";
+                text.style.marginBottom="30px";
+                pinkBg.appendChild(text);
+
+                const letter=document.createElement("img");
+                letter.src="https://cdn.pixabay.com/animation/2023/07/24/12/22/12-22-22-39_512.gif";
+                letter.style.width="300px";
+                letter.style.height="300px";
+                letter.style.cursor="pointer";
+                pinkBg.appendChild(letter);
+
+                letter.addEventListener("click",()=>{
+                  document.body.innerHTML='';
+                  const newBg=document.createElement("img");
+                  newBg.src="https://cdn.tgdd.vn/News/1370564/200-hinh-nen-powerpoint-cute-sieu-de-thuong-day-phong-cach-6-800x500.jpg";
+                  newBg.style.position="absolute";
+                  newBg.style.top="0";
+                  newBg.style.left="0";
+                  newBg.style.width="100vw";
+                  newBg.style.height="100vh";
+                  newBg.style.objectFit="cover";
+                  document.body.appendChild(newBg);
+
+                  // Floating hearts + heart balloons tiếp tục
+                  setInterval(createFloatingHeart,500);
+                  createHeartBalloons();
+                   const bgLayer = document.createElement("div");
+  bgLayer.style.position = "absolute";
+  bgLayer.style.top = "0";
+  bgLayer.style.left = "0";
+  bgLayer.style.width = "100vw";
+  bgLayer.style.height = "100vh";
+  bgLayer.style.zIndex = "0";
+  document.body.appendChild(bgLayer);
+
+  // Tạo khung thư 12cm x 5cm màu sữa
+ const letterBox = document.createElement("div");
+letterBox.style.width = "18cm";
+letterBox.style.height = "6cm";
+letterBox.style.backgroundColor = "#fff8dc"; 
+letterBox.style.border = "2px solid #ff69b4";
+letterBox.style.borderRadius = "12px";
+letterBox.style.display = "flex";
+letterBox.style.justifyContent = "center";
+letterBox.style.alignItems = "center";
+letterBox.style.boxShadow = "0 4px 15px rgba(0,0,0,0.2)";
+letterBox.style.position = "absolute";
+letterBox.style.top = "50%";
+letterBox.style.left = "50%";
+letterBox.style.transform = "translate(-50%, -50%)";
+letterBox.style.opacity = "0";
+letterBox.style.transition = "opacity 1s ease, transform 1s ease";
+document.body.appendChild(letterBox);
+
+// Nội dung thư
+const letterText = document.createElement("p");
+letterText.textContent = " Hôm nay là ngày phụ nữ Việt Nam 20/10... Chúc các bạn nữ luôn xinh đẹp, hạnh phúc, học tập thật tốt!!! Chúc các bạn có một ngày 20/10 thật vui... Hy vọng mỗi ngày trôi qua đều là một ngày thật ý nghĩa và tràn đầy yêu thương !!!......Kí tên : Lê Bình <3 ";     
+letterText.style.fontSize = "24px";
+letterText.style.color = "#ff69b4";
+letterText.style.textAlign = "center";
+letterText.style.fontFamily = "'Poppins', sans-serif";
+letterBox.appendChild(letterText);
+
+// Hiệu ứng mở thư
+setTimeout(() => {
+  letterBox.style.opacity = "1";
+  letterBox.style.transform = "translate(-50%, -50%) scale(1.05)";
+}, 100);
+
+  // Giữ hiệu ứng tim bay + heart balloons
+  setInterval(createFloatingHeart, 500);
+  createHeartBalloons();
+                });
+
+                document.body.appendChild(pinkBg);
+              }
+            });
+
+            document.body.appendChild(overlay);
+          });
+
+          document.body.appendChild(gift);
+        }
+      }
+
+    } else alert("Sai mật khẩu rồi nè !!! Thử lại nhé!");
+  });
+</script>
+</body>
+</html>
